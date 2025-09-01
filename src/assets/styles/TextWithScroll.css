@@ -1,0 +1,8 @@
+/* src/assets/styles/TextWithScroll.css */
+.text-scroll {
+  max-height: 200px; /* Максимальная высота блока */
+  overflow-y: auto; /* Включаем прокрутку по вертикали */
+  padding: 10px;
+
+
+}

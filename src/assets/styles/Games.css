@@ -1,0 +1,88 @@
+html, body {
+  margin: 0; /* Убираем отступы по умолчанию */
+  padding: 0;
+  height: 100%; /* Устанавливаем высоту на 100% */
+  overflow: hidden; /* Убираем прокрутку */
+}
+
+.container {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* header, main, footer */
+  min-height: 100vh; /* Занимает всю высоту экрана */
+  box-sizing: border-box; /* Учитываем отступы и границы в размерах */
+}
+
+.header {
+  text-align: center; /* Центрируем заголовок */
+  padding: 20px;
+ 
+  box-sizing: border-box; /* Учитываем отступы в размерах */
+}
+
+.main {
+  display: grid; /* Используем grid для основного контента */
+  grid-template-columns: 1fr 1fr; /* Две колонки */
+  gap: 20px; /* Расстояние между колонками */
+  padding: 20px;
+
+  box-sizing: border-box; /* Учитываем отступы в размерах */
+}
+
+.animation-wrapper {
+  grid-column: 1; /* Первая колонка */
+  display: flex; /* Используем flexbox для центрирования */
+  align-self: center; /* Центрируем по вертикали */
+  justify-content: center; /* Центрируем по горизонтали */
+}
+
+.list-wrapper {
+  grid-column: 2; /* Вторая колонка */
+  display: flex; /* Используем flexbox для центрирования */
+  justify-content: center; /* Центрируем по горизонтали */
+  align-items: center; /* Центрируем по вертикали */
+  height: 100%; /* Занимаем всю высоту родительского элемента */
+  overflow: hidden; /* Убираем прокрутку внутри списка */
+}
+
+.list {
+  list-style: none; /* Убираем маркеры */
+  padding: 0;
+  margin: 0; /* Убираем отступы */
+  text-align: center; /* Центрируем текст внутри списка */
+  
+}
+
+.list li {
+  margin: 10px 0; /* Отступы сверху и снизу */
+}
+
+
+.footer {
+
+  /* padding: 10px; */
+  display: flex;
+  justify-content: space-around;
+  align-items: center; /* Центрируем элементы по вертикали */
+  height: 15%;
+  box-sizing: border-box; /* Учитываем отступы в размерах */
+}
+
+.footer-link {
+  display: block;
+  max-width: 100%; 
+  text-align: center;
+}
+
+.footer-link img {
+  /* display: block; */
+  max-width: 200px; 
+  justify-content: center;
+}
+
+
+.central-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Две колонки */
+  gap: 20px; /* Промежуток между элементами */
+  margin: 20px 0; /* Отступы сверху и снизу */
+}

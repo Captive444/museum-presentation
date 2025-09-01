@@ -1,0 +1,22 @@
+@font-face {
+    font-family: 'Ostrovsky-Bold';
+    src: url('../fonts/Ostrovsky-Bold_0.otf') format('opentype');
+}
+
+body {
+    font-family: 'Ostrovsky-Bold', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    /* background: linear-gradient(to bottom, #3D5A8F 0%, #C9D5ED 50%, #6A8BC2 100%); */
+background: radial-gradient(ellipse farthest-corner at center bottom, #C9D5ED, #6A8BC2, #3D5A8F);
+
+
+
+
+
+    min-height: 100vh;
+}
+
+* {
+    box-sizing: border-box;
+}

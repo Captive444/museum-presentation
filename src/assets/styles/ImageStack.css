@@ -1,0 +1,80 @@
+.image-stack-grid {
+    display: grid;
+    grid-template: 1fr / 1fr;
+    width: 100%;
+    max-width: 500px;
+    height: 500px;
+    margin: 0 auto;
+    position: relative;
+    /* Добавляем для точного позиционирования */
+    justify-items: center;
+    /* Центрирование по горизонтали */
+    align-items: center;
+    /* Центрирование по вертикали */
+}
+
+.image-stack-grid img {
+    grid-area: 1 / 1;
+    width: auto;
+    /* Меняем с 100% на auto */
+    height: auto;
+    /* Меняем с 100% на auto */
+    max-width: 100%;
+    /* Ограничиваем по ширине */
+    max-height: 100%;
+    /* Ограничиваем по высоте */
+    object-fit: contain;
+    will-change: transform;
+    transition: transform 0.3s ease;
+    position: absolute;
+    /* Абсолютное позиционирование */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Точное центрирование */
+}
+
+/* Для отдельных изображений добавляем трансформации */
+.image-stack-grid img:nth-child(1) {
+    transform: translate(-50%, 10%) rotate(-1deg) translateY(-10px);
+    
+}
+
+.image-stack-grid img:nth-child(2) {
+    transform: translate(-50%, 50%) rotate(0deg) translateX(15px);
+   
+}
+.image-stack-grid img:nth-child(3) {
+    transform: translate(-40%, -10%) rotate(0deg) translateX(15px);
+   
+}
+.image-stack-grid img:nth-child(4) {
+    transform: translate(-50%, -70%) rotate(0deg) translateX(15px);
+   
+}
+
+/* ... и так для всех изображений */
+
+@media (max-width: 600px) {
+    .image-stack-grid {
+        height: 300px;
+    }
+
+    .image-stack-grid img {
+        transform: translate(-50%, -50%) scale(0.8) !important;
+    }
+}
+
+
+.image-button {
+  background-color: transparent; /* Прозрачный фон */
+  border: none; /* Без границы */
+  color: #007BFF; /* Цвет текста */
+  cursor: pointer; /* Курсор при наведении */
+  font-size: 16px; /* Размер шрифта */
+  transition: opacity 0.3s ease; /* Плавный переход прозрачности */
+}
+
+.image-button:hover {
+  opacity: 0.7; /* Прозрачность при наведении */
+}

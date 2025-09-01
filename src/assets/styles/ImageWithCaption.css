@@ -1,0 +1,16 @@
+/* src/assets/styles/ImageWithCaption.css */
+.image-caption {
+  text-align: center; /* Центрируем текст */
+  margin: 10px; /* Отступы */
+}
+
+.image {
+  max-width: 40%; /* Ограничиваем максимальную ширину изображения */
+  height: auto; /* Поддерживаем пропорции */
+  border-radius: 5px; /* Скругление углов изображения */
+}
+
+.caption {
+  margin-top: 5px; /* Отступ сверху для подписи */
+  font-size: 14px; /* Размер шрифта для подписи */
+}

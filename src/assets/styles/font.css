@@ -1,0 +1,25 @@
+@font-face {
+    font-family: 'Ostrovsky-Bold';
+    src: url('../fonts/Ostrovsky-Bold_0.otf') format('opentype');
+    font-weight: bold;
+    font-style: normal;
+    color: white;
+}
+
+body {
+    font-family: 'Ostrovsky-Bold', sans-serif; }
+
+    .header h2 {
+     font-size: 36px;
+    }
+
+.text1_list .list {
+    font-size: 46px;
+    color: white;
+  
+}
+.text1_list .list a {
+    text-decoration: none;
+    color: white;
+  
+}

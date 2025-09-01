@@ -1,0 +1,59 @@
+/* Footer.css */
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto; /* Две колонки слева, пустая колонка в центре, одна колонка справа */
+  width: 100%;
+}
+
+.left-grid,
+.middle-grid,
+.right-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.middle-grid {
+  /* Пустая колонка, можно установить ширину, если нужно */
+  width: 100%; /* Занимает оставшееся пространство */
+}
+
+
+
+/* src/assets/styles/footers/Footer.css */
+
+
+.footer-grid {
+  display: flex; /* Используем flexbox для выравнивания */
+  justify-content: space-between; /* Распределение пространства между элементами */
+  align-items: center; /* Вертикальное выравнивание */
+
+}
+
+.left-grid, .right-grid {
+  display: flex; /* Используем flexbox для выравнивания */
+  
+}
+
+.middle-grid {
+  flex-grow: 1; /* Позволяет центровому элементу занимать доступное пространство */
+  text-align: center; /* Центрируем текст */
+}
+
+.footer-link {
+  margin: 0 10px; /* Отступы между ссылками */
+  text-decoration: none; /* Убираем подчеркивание */
+  color: #333; /* Цвет текста */
+ 
+}
+
+.center-link {
+  font-weight: bold; /* Жирный шрифт для центральной ссылки */
+}
