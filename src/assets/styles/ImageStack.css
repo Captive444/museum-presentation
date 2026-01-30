@@ -5,36 +5,39 @@
     max-width: 500px;
     height: 500px;
     margin: 0 auto;
-    position: relative;
-    /* Добавляем для точного позиционирования */
+    
     justify-items: center;
-    /* Центрирование по горизонтали */
     align-items: center;
-    /* Центрирование по вертикали */
+    
+    /* Поднимаем на 440px вверх */
+    /* transform: translateY(-170px); */
+    transform: translateY(-200px);
+    position: relative;
+    z-index: 10;
 }
 
 .image-stack-grid img {
     grid-area: 1 / 1;
     width: auto;
-    /* Меняем с 100% на auto */
+  
     height: auto;
-    /* Меняем с 100% на auto */
-    max-width: 100%;
-    /* Ограничиваем по ширине */
-    max-height: 100%;
-    /* Ограничиваем по высоте */
+   
+    max-width: 120%;
+    
+    max-height: 120%;
+
     object-fit: contain;
     will-change: transform;
     transition: transform 0.3s ease;
     position: absolute;
-    /* Абсолютное позиционирование */
+   
     top: 50%;
-    left: 50%;
+    left: 60%;
     transform: translate(-50%, -50%);
-    /* Точное центрирование */
+
 }
 
-/* Для отдельных изображений добавляем трансформации */
+
 .image-stack-grid img:nth-child(1) {
     transform: translate(-50%, 10%) rotate(-1deg) translateY(-10px);
     
@@ -67,14 +70,14 @@
 
 
 .image-button {
-  background-color: transparent; /* Прозрачный фон */
-  border: none; /* Без границы */
-  color: #007BFF; /* Цвет текста */
-  cursor: pointer; /* Курсор при наведении */
-  font-size: 16px; /* Размер шрифта */
-  transition: opacity 0.3s ease; /* Плавный переход прозрачности */
+  background-color: transparent; 
+  border: none; 
+  color: #007BFF; 
+  cursor: pointer; 
+  font-size: 16px; 
+  transition: opacity 0.3s ease; 
 }
 
 .image-button:hover {
-  opacity: 0.7; /* Прозрачность при наведении */
+  opacity: 0.7; 
 }

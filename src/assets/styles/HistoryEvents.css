@@ -1,0 +1,335 @@
+/* src/components/SwiperSlider.css */
+
+/* Кастомные классы для избежания конфликтов */
+.custom-swiper-container {
+  width: 100%;
+  height: 600px;
+  padding: 40px 0;
+  background: transparent;
+  position: relative;
+}
+
+.custom-swiper-container .custom-no-slides-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 18px;
+  color: #666;
+  font-family: Arial, sans-serif;
+}
+
+.custom-swiper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.custom-swiper .swiper-slide {
+  background: transparent;
+  width: 320px;
+  height: 450px;
+  border-radius: 16px;
+  overflow: visible;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.custom-swiper-slide-content {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.custom-swiper-slide-image {
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.custom-swiper-slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.1) 30%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+.custom-swiper-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  color: white;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  z-index: 2;
+}
+
+.custom-swiper-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.2;
+  font-family: 'Georgia', serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.custom-swiper-caption {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.9;
+  font-family: 'Arial', sans-serif;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Активный слайд */
+.custom-swiper .swiper-slide-active .custom-swiper-slide-content {
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.custom-swiper .swiper-slide-active .custom-swiper-slide-image {
+  transform: scale(1.1);
+}
+
+/* Кастомная пагинация */
+.custom-swiper-pagination {
+  position: absolute;
+  bottom: 10px !important;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+}
+
+.custom-swiper-pagination .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  margin: 0 6px;
+}
+
+.custom-swiper-pagination .swiper-pagination-bullet-active {
+  opacity: 1;
+  background: #337AB7;
+  transform: scale(1.2);
+  border-color: #fff;
+}
+
+/* Кастомные кнопки навигации */
+.custom-swiper-button-prev,
+.custom-swiper-button-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  z-index: 10;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #337AB7;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.custom-swiper-button-prev {
+  left: 20px;
+}
+
+.custom-swiper-button-next {
+  right: 20px;
+}
+
+.custom-swiper-button-prev:hover,
+.custom-swiper-button-next:hover {
+  background: #337AB7;
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.custom-swiper-button-prev::after,
+.custom-swiper-button-next::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+}
+
+.custom-swiper-button-prev::after {
+  transform: rotate(135deg);
+  margin-left: 4px;
+}
+
+.custom-swiper-button-next::after {
+  transform: rotate(-45deg);
+  margin-right: 4px;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+  .custom-swiper-container {
+    height: 550px;
+  }
+  
+  .custom-swiper .swiper-slide {
+    width: 300px;
+    height: 420px;
+  }
+}
+
+@media (max-width: 991px) {
+  .custom-swiper-container {
+    height: 500px;
+    padding: 30px 0;
+  }
+  
+  .custom-swiper .swiper-slide {
+    width: 280px;
+    height: 400px;
+  }
+  
+  .custom-swiper-title {
+    font-size: 20px;
+  }
+  
+  .custom-swiper-caption {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .custom-swiper-container {
+    height: 450px;
+    padding: 20px 0;
+  }
+  
+  .custom-swiper .swiper-slide {
+    width: 250px;
+    height: 350px;
+  }
+  
+  .custom-swiper-content {
+    padding: 20px;
+  }
+  
+  .custom-swiper-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  
+  .custom-swiper-caption {
+    font-size: 12px;
+    -webkit-line-clamp: 2;
+  }
+  
+  .custom-swiper-button-prev,
+  .custom-swiper-button-next {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .custom-swiper-container {
+    height: 400px;
+  }
+  
+  .custom-swiper .swiper-slide {
+    width: 220px;
+    height: 320px;
+  }
+  
+  .custom-swiper-content {
+    padding: 16px;
+  }
+  
+  .custom-swiper-title {
+    font-size: 16px;
+  }
+  
+  .custom-swiper-caption {
+    font-size: 11px;
+  }
+}
+
+/* Анимации при наведении */
+.custom-swiper .swiper-slide:hover .custom-swiper-slide-content {
+  transform: translateY(-10px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+.custom-swiper .swiper-slide:hover .custom-swiper-slide-image {
+  transform: scale(1.15);
+}
+
+/* Отключение hover эффектов на мобильных */
+@media (hover: none) and (pointer: coarse) {
+  .custom-swiper .swiper-slide:hover .custom-swiper-slide-content {
+    transform: none;
+  }
+  
+  .custom-swiper .swiper-slide:hover .custom-swiper-slide-image {
+    transform: none;
+  }
+}
+
+/* 4444444444 */
+
+/* src/assets/styles/HistoryEvents.css */
+.history-container {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.history-main {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.swiper-section {
+    width: 100%;
+    /* max-width: 1200px; */
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-family: 'Georgia', serif;
+    color: #333;
+    font-size: 2.5rem;
+}

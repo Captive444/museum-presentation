@@ -27,8 +27,8 @@ const Quiz_3 = () => {
     
   ];
 
-  const rightFooterLink = { href: "#", img: unit2, className: 'house text1' };
-  const centerFooterLink = { href: "#", img: unit1, text: "Центральная ссылка" };
+  const rightFooterLink = { href: "/", img: unit2, className: 'house text1' };
+  const centerFooterLink = { href: "/", img: unit1, text: "Центральная ссылка" };
 
   // const handlePrevImage = () => {
   //   setCurrentImageIndex((currentImageIndex - 1 + images.length) % images.length);

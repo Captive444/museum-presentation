@@ -1,0 +1,364 @@
+/* src/assets/styles/Carousel3D.css */
+
+/* Reset and base styles */
+.carousel3d-container * {
+  box-sizing: border-box;
+}
+
+.carousel3d-container {
+  touch-action: none;
+  display: flex;
+  height: 400px;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  width: 100%;
+  position: relative;
+  margin: 20px 0;
+  isolation: isolate;
+}
+
+.carousel3d-drag-container,
+.carousel3d-spin-container {
+  position: relative;
+  display: flex;
+  margin: auto;
+  transform-style: preserve-3d;
+  transform: rotateX(-10deg);
+}
+
+.carousel3d-image-button {
+  transform-style: preserve-3d;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 150%;
+  height: 150%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 10px 16px rgba(0, 0, 0, 0.1);
+  border: 8px solid #BFE2FF;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.carousel3d-image-button:hover {
+  transform: scale(1.05);
+  border-color: #337AB7;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3), 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.carousel3d-image-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(50%) contrast(0.8);
+  transition: all 0.3s ease;
+}
+
+.carousel3d-image-button:hover img {
+  filter: grayscale(0) contrast(1);
+  transform: scale(1.1);
+}
+
+.carousel3d-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.carousel3d-image-button:hover .carousel3d-image-overlay {
+  opacity: 1;
+}
+
+.carousel3d-view-icon {
+  font-size: 24px;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.carousel3d-title {
+  line-height: 1;
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  font-family: 'Verdana', sans-serif;
+  position: absolute;
+  top: 120%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateX(90deg);
+  color: #337AB7;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.carousel3d-ground {
+  width: 900px;
+  height: 900px;
+  position: absolute;
+  top: 150%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateX(90deg);
+  background: radial-gradient(circle, transparent 70%, #f0f0f0 100%);
+  opacity: 0.5;
+}
+
+@keyframes carousel3d-spin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes carousel3d-spin-revert {
+  from {
+    transform: rotateY(360deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+.carousel3d-no-images {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 18px;
+  color: #666;
+  text-align: center;
+  width: 100%;
+}
+
+/* Modal styles */
+.carousel3d-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 40px 20px;
+  animation: carousel3d-fadeIn 0.3s ease;
+}
+
+.carousel3d-modal-content {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  animation: carousel3d-scaleIn 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100vw - 80px);
+  max-height: calc(100vh - 80px);
+}
+
+.carousel3d-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.carousel3d-modal-close:hover {
+  background: rgba(0, 0, 0, 1);
+  transform: scale(1.1);
+}
+
+.carousel3d-modal-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 0;
+  overflow: hidden;
+  min-height: 0;
+  background: #f8f9fa;
+}
+
+.carousel3d-modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.carousel3d-modal-caption {
+  padding: 25px;
+  text-align: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-top: 2px solid #dee2e6;
+  flex-shrink: 0;
+}
+
+.carousel3d-modal-caption h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@keyframes carousel3d-fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes carousel3d-scaleIn {
+  from {
+    transform: scale(0.8) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .carousel3d-container {
+    height: 300px;
+    perspective: 800px;
+  }
+  
+  .carousel3d-title {
+    font-size: 24px;
+    top: 110%;
+  }
+  
+  .carousel3d-image-button {
+    border-width: 6px;
+  }
+  
+  .carousel3d-modal-overlay {
+    padding: 20px 15px;
+  }
+  
+  .carousel3d-modal-content {
+    max-width: calc(100vw - 30px);
+    max-height: calc(100vh - 30px);
+  }
+  
+  .carousel3d-modal-close {
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+  
+  .carousel3d-modal-caption {
+    padding: 20px;
+  }
+  
+  .carousel3d-modal-caption h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel3d-container {
+    height: 250px;
+    perspective: 600px;
+  }
+  
+  .carousel3d-title {
+    font-size: 20px;
+    top: 100%;
+  }
+  
+  .carousel3d-image-button {
+    border-width: 4px;
+  }
+  
+  .carousel3d-modal-overlay {
+    padding: 10px;
+  }
+  
+  .carousel3d-modal-content {
+    max-width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+  }
+  
+  .carousel3d-modal-close {
+    top: 8px;
+    right: 8px;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+  }
+  
+  .carousel3d-modal-caption {
+    padding: 15px;
+  }
+  
+  .carousel3d-modal-caption h3 {
+    font-size: 1.1rem;
+  }
+}
+
+/* High screen support */
+@media (max-height: 600px) {
+  .carousel3d-modal-overlay {
+    padding: 10px;
+  }
+  
+  .carousel3d-modal-content {
+    max-height: calc(100vh - 20px);
+  }
+  
+  .carousel3d-modal-caption {
+    padding: 15px;
+  }
+  
+  .carousel3d-modal-caption h3 {
+    font-size: 1.1rem;
+  }
+}
+
+/* Ensure no conflicts with other modals */
+.carousel3d-modal-overlay {
+  z-index: 10000 !important;
+}
+
+.carousel3d-modal-content {
+  z-index: 10001 !important;
+}

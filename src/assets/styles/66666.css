@@ -1,0 +1,83 @@
+/* Обновленные стили для нового layout */
+.content-wrapper {
+  display: flex;
+  gap: 40px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.slider-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.text-section {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+}
+
+.text-content h2 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.text-content h3 {
+  color: #e74c3c;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+.text-content p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+}
+
+.details {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #3498db;
+}
+
+.details h4 {
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.details li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  color: #666;
+}
+
+.details li:last-child {
+  border-bottom: none;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .slider-section,
+  .text-section {
+    width: 100%;
+  }
+  
+  .slide-image {
+    height: 300px !important;
+  }
+}

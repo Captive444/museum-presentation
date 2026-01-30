@@ -13,13 +13,13 @@ import elem6 from '../assets/img/icons_1/elem6.png';
 const linkData = {
     left: [
         { src: elem1, text: 'ИГРЫ', to: '/Games' },
-        { src: elem3, text: 'ИСТОРИЯ', to: '/History' },
+        { src: elem3, text: 'ИСТОРИЯ', to: '/History_Name' },
         { src: elem2, text: 'АДРЕСА', to: '/Address' }
     ],
     right: [
-        { src: elem4, text: 'гости', to: '/Guests' },
-        { src: elem6, text: 'события', to: '/Events' },
-        { src: elem5, text: 'ИНФОРМАЦИЯ', to: '/PushkinHouse' }
+        { src: elem4, text: 'ГОСТИ', to: '/Guests_2' },
+        { src: elem6, text: 'СОБЫТИЯ', to: '/History_dev' },
+        { src: elem5, text: 'ИНФОРМАЦИЯ', to: '/PushkinHouse_test' }
     ]
 };
 
@@ -33,7 +33,7 @@ const SideLinks = ({ position }) => {
                         alt={link.text}
                         style={position === 'right' && index === 2 ? { width: '30%' } : {}}
                     />
-                    <p style={position === 'right' && index === 2 ? { marginRight: '30px' } : {}}>
+                    <p style={position === 'right' && index === 2 ? { marginRight: '0px' } : {}}>
                         {link.text}
                     </p>
                 </Link>

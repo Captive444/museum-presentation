@@ -17,16 +17,16 @@ const Quiz_4 = () => {
 
   
   const leftFooterLinks = [
-    { href: "/Games", img: unit4, className: 'hand_left' },
-    { href: "#", img: unit5, className: 'hand_rigth text1' },
+    { href: "/Quiz", img: unit4, className: 'hand_left' },
+    { href: "Quiz_2", img: unit5, className: 'hand_rigth text1' },
   ];
 
-  const rightFooterLink = { href: "#", img: unit2, className: 'house text1' };
-  const centerFooterLink = { href: "#", img: unit1, text: "Центральная ссылка" };
+  const rightFooterLink = { href: "/", img: unit2, className: 'house text1' };
+  const centerFooterLink = { href: "/Games", img: unit1, text: "Центральная ссылка" };
 
   return (
     <div className="container">
-      <Header title="Викторина «детства милые виденья»"/> 
+      <Header title="Викторина «вы помните, Когда возник Лицей…»"/> 
       <main className="main" style={{
         gridTemplateColumns: '1fr'
       }}>
@@ -34,13 +34,50 @@ const Quiz_4 = () => {
           src={exampleImage}
           caption={
             <div className="caption-container">
-              <a href="Quiz_2" className="caption-link">Да, верно.</a>
-              <a href="Quiz_3" className="caption-link">Нет, неверно</a>
+              <a href="Quiz_2" className="caption-link" style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.3)',
+                padding: '10px 20px',
+                borderRadius: '25px',
+                textDecoration: 'none',
+                color: 'white',
+                border: '2px solid rgba(255, 255, 255, 0.5)'
+              }}>Да, верно.</a>
+             
+              <a href="Quiz_3" className="caption-link" style={{
+                marginLeft: '900px',
+                backgroundColor: 'rgba(255, 255, 255, 0.3)',
+                padding: '10px 20px',
+                borderRadius: '25px',
+                textDecoration: 'none',
+                color: 'white',
+                border: '2px solid rgba(255, 255, 255, 0.5)'
+              }}>Нет, неверно</a>
             </div>
           }
         />
       </main>
     <Footer leftLinks={leftFooterLinks} rightLink={rightFooterLink} centerLink={centerFooterLink} />
+     <style>
+        {`
+          .caption-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            background-color: rgba(255, 255, 255, 0.4) !important;
+          }
+          
+          @media (max-width: 768px) {
+            .caption-container {
+              flex-direction: column;
+              gap: 20px;
+            }
+            
+            .caption-link {
+              margin-left: 0 !important;
+              margin-top: 10px;
+            }
+          }
+        `}
+      </style>
     </div>
   );
 };

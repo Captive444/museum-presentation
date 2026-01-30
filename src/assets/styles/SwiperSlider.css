@@ -1,0 +1,375 @@
+/* src/components/SwiperSlider.css */
+.custom-swiper-container {
+  width: 100%;
+  height: 700px; /* Увеличил высоту */
+  padding: 40px 0;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.custom-swiper-container .custom-no-slides-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 18px;
+  color: #666;
+  font-family: Arial, sans-serif;
+}
+
+.custom-swiper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Базовые стили для всех слайдов */
+.custom-swiper .swiper-slide {
+  background: transparent;
+  width: 280px; /* Базовый размер */
+  height: 380px; /* Базовый размер */
+  border-radius: 16px;
+  overflow: visible;
+  position: relative;
+  transition: all 0.4s ease;
+  opacity: 0.6; /* Боковые слайды полупрозрачные */
+  transform: scale(0.85); /* Боковые слайды меньше */
+  filter: brightness(0.7); /* Боковые слайды затемнены */
+}
+
+/* Центральный активный слайд */
+.custom-swiper .swiper-slide-active {
+  width: 400px !important; /* Центральный слайд шире */
+  height: 500px !important; /* Центральный слайд выше */
+  opacity: 1 !important; /* Полная непрозрачность */
+  transform: scale(1.1) !important; /* Увеличиваем центральный */
+  filter: brightness(1) !important; /* Нормальная яркость */
+  z-index: 10;
+}
+
+/* Слайды рядом с активным */
+.custom-swiper .swiper-slide-next,
+.custom-swiper .swiper-slide-prev {
+  opacity: 0.8;
+  transform: scale(0.95);
+  filter: brightness(0.8);
+}
+
+.custom-swiper-slide-content {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s ease;
+}
+
+.custom-swiper-slide-image {
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  transition: transform 0.4s ease;
+}
+
+.custom-swiper-slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.1) 30%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+.custom-swiper-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  color: white;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  z-index: 2;
+  transition: all 0.4s ease;
+}
+
+.custom-swiper-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.2;
+  font-family: 'Georgia', serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.custom-swiper-caption {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.9;
+  font-family: 'Arial', sans-serif;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Увеличиваем контент для активного слайда */
+.custom-swiper .swiper-slide-active .custom-swiper-content {
+  padding: 30px;
+}
+
+.custom-swiper .swiper-slide-active .custom-swiper-title {
+  font-size: 26px;
+}
+
+.custom-swiper .swiper-slide-active .custom-swiper-caption {
+  font-size: 15px;
+  -webkit-line-clamp: 4;
+}
+
+/* Пагинация */
+.custom-swiper-pagination {
+  position: absolute;
+  bottom: 20px !important;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+}
+
+.custom-swiper-pagination .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  margin: 0 6px;
+}
+
+.custom-swiper-pagination .swiper-pagination-bullet-active {
+  opacity: 1;
+  background: #337AB7;
+  transform: scale(1.2);
+  border-color: #fff;
+}
+
+/* Навигация */
+.custom-swiper-button-prev,
+.custom-swiper-button-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  z-index: 10;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #337AB7;
+  font-weight: bold;
+  font-size: 24px;
+}
+
+.custom-swiper-button-prev {
+  left: 30px;
+}
+
+.custom-swiper-button-next {
+  right: 30px;
+}
+
+.custom-swiper-button-prev:hover,
+.custom-swiper-button-next:hover {
+  background: #337AB7;
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.custom-swiper-button-prev::after,
+.custom-swiper-button-next::after {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+}
+
+.custom-swiper-button-prev::after {
+  transform: rotate(135deg);
+  margin-left: 4px;
+}
+
+.custom-swiper-button-next::after {
+  transform: rotate(-45deg);
+  margin-right: 4px;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+  .custom-swiper-container {
+    height: 650px;
+  }
+  
+  .custom-swiper .swiper-slide {
+    width: 250px;
+    height: 350px;
+  }
+  
+  .custom-swiper .swiper-slide-active {
+    width: 350px !important;
+    height: 450px !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .custom-swiper-container {
+    height: 600px;
+    padding: 30px 0;
+  }
+  
+  .custom-swiper .swiper-slide {
+    width: 220px;
+    height: 320px;
+  }
+  
+  .custom-swiper .swiper-slide-active {
+    width: 300px !important;
+    height: 400px !important;
+  }
+  
+  .custom-swiper-title {
+    font-size: 20px;
+  }
+  
+  .custom-swiper-caption {
+    font-size: 13px;
+  }
+  
+  .custom-swiper .swiper-slide-active .custom-swiper-title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .custom-swiper-container {
+    height: 550px;
+    padding: 20px 0;
+  }
+  
+  .custom-swiper .swiper-slide {
+    width: 180px;
+    height: 280px;
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+  
+  .custom-swiper .swiper-slide-active {
+    width: 250px !important;
+    height: 350px !important;
+    transform: scale(1) !important;
+  }
+  
+  .custom-swiper-content {
+    padding: 16px;
+  }
+  
+  .custom-swiper .swiper-slide-active .custom-swiper-content {
+    padding: 20px;
+  }
+  
+  .custom-swiper-title {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  
+  .custom-swiper-caption {
+    font-size: 12px;
+    -webkit-line-clamp: 2;
+  }
+  
+  .custom-swiper .swiper-slide-active .custom-swiper-title {
+    font-size: 18px;
+  }
+  
+  .custom-swiper-button-prev,
+  .custom-swiper-button-next {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .custom-swiper-container {
+    height: 500px;
+  }
+  
+  .custom-swiper .swiper-slide {
+    width: 150px;
+    height: 240px;
+  }
+  
+  .custom-swiper .swiper-slide-active {
+    width: 200px !important;
+    height: 300px !important;
+  }
+  
+  .custom-swiper-content {
+    padding: 12px;
+  }
+  
+  .custom-swiper .swiper-slide-active .custom-swiper-content {
+    padding: 16px;
+  }
+  
+  .custom-swiper-title {
+    font-size: 14px;
+  }
+  
+  .custom-swiper-caption {
+    font-size: 11px;
+  }
+  
+  .custom-swiper .swiper-slide-active .custom-swiper-title {
+    font-size: 16px;
+  }
+}
+
+/* Анимации при наведении */
+.custom-swiper .swiper-slide:hover .custom-swiper-slide-content {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Для активного слайда - более выраженный эффект */
+.custom-swiper .swiper-slide-active:hover .custom-swiper-slide-content {
+  transform: scale(1.15) translateY(-5px);
+}
+
+/* Отключение hover эффектов на мобильных */
+@media (hover: none) and (pointer: coarse) {
+  .custom-swiper .swiper-slide:hover .custom-swiper-slide-content {
+    transform: none;
+  }
+  
+  .custom-swiper .swiper-slide-active:hover .custom-swiper-slide-content {
+    transform: scale(1.1);
+  }
+}

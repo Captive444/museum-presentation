@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Header from './Header';
-import Footer from './footers/Footer1';
+// import Footer from './footers/Footer1';
+import Footer2 from './Footer2';
 import ImageWithCaption from './text/ImageWithCaption';
 import TextWithScroll from './text/TextWithScroll';
 import '../assets/styles/ImageStack.css';
@@ -27,7 +28,7 @@ const Quiz_6 = () => {
     
   ];
 
-  const rightFooterLink = { href: "#", img: unit2, className: 'house text1' };
+  const rightFooterLink = { href: "/", img: unit2, className: 'house text1' };
   const centerFooterLink = { href: "/Games", img: unit1, text: "Центральная ссылка" };
 
   // const handlePrevImage = () => {
@@ -40,7 +41,7 @@ const Quiz_6 = () => {
 
   return (
     <div className="container">
-      <Header title="ВикторинА «детства милые виденья»"/> 
+      <Header title="Викторина «Детства милые виденья»"/> 
       <main className="main" style={{
         display: 'grid',
         gridTemplateColumns: '1fr',
@@ -52,8 +53,8 @@ const Quiz_6 = () => {
          <ImageWithCaption
           src={exampleImage}
           caption={
-            <div className="caption-container">
-             ВИКТОРИНА ПРОЙДЕНА! ТАК ДЕРЖАТЬ!
+            <div className="caption-container" style={{textAlign: 'center' }}>
+             ВИКТОРИНА ПРОЙДЕНА! ТАК ДЕРЖАТЬ!<br></br>
 Ответы составлены по мемуарам О.С. Пушкиной, Л.С. Пушкина, 
 М.Н. Макарова 
             </div>
@@ -61,7 +62,8 @@ const Quiz_6 = () => {
         />
         </div>
       </main>
-      <Footer leftLinks={leftFooterLinks} rightLink={rightFooterLink} centerLink={centerFooterLink} />
+      {/* <Footer leftLinks={leftFooterLinks} rightLink={rightFooterLink} centerLink={centerFooterLink} /> */}
+      <Footer2 />
     </div>
   );
 };

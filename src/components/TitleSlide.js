@@ -31,7 +31,8 @@ const TitleSlide = () => {
             <div style={backgroundStyle}>
                 <div style={backgroundImageStyle} />
                 <div className="main-content">
-                    <h2>ДОМ-МУЗЕЙ ВАСИЛИЯ ЛЬВОВИЧА ПУШКИНА</h2>
+                    <h2>ДОМ-МУЗЕЙ</h2>
+                    <h3>ВАСИЛИЯ ЛЬВОВИЧА ПУШКИНА</h3>
                     <ImageStack />
                 </div>
             </div>

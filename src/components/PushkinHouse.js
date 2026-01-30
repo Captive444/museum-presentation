@@ -3,7 +3,8 @@ import React from 'react';
 import Header from './Header';
 import Animation from './Animation';
 import List from './List';
-import Footer from './footers/Footer1';
+// import Footer from './footers/Footer1';
+import Footer2 from './Footer2';
 import TextWithScroll from './text/TextWithScroll'; // Импортируем новый компонент
 import ImageWithCaption from './text/ImageWithCaption'; // Импортируем новый компонент
 import '../assets/styles/ImageStack.css';
@@ -26,15 +27,15 @@ const PushkinHouse = () => {
     { href: "/PushkinHouse_1", img: unit5, className: 'hand_rigth text1' },
   ];
 
-  const rightFooterLink = { href: "#", img: unit1, className: 'house_text2' };
-  const centerFooterLink = { href: "#", text: "" }; // Центральная ссылка
+  const rightFooterLink = { href: "/", img: unit1, className: 'house_text2' };
+ 
 
 
   return (
     <div className="container">
-      <Header title="информация" />
+      <Header title="ИНФОРМАЦИЯ" />
       <main className="main">
-        <div className="info-section">
+        <div className="info-section" style={{fontSize: '2rem'}}>
           <h2>Дом-музей В.Л. Пушкина на Старой Басманной</h2>
           <p>г. Москва, ул. Старая Басманная, д. 36</p>
           <p>Телефон: +7 (495) 637-56-74</p>
@@ -47,7 +48,8 @@ const PushkinHouse = () => {
           <img src={unit7} />
         </div>
       </main>
-      <Footer leftLinks={leftFooterLinks} rightLink={rightFooterLink} centerLink={centerFooterLink} /> {/* Передаем центральную ссылку */}
+      {/* <Footer leftLinks={leftFooterLinks} rightLink={rightFooterLink} />  */}
+        <Footer2 />
     </div>
   );
 };

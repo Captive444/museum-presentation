@@ -1,16 +1,21 @@
-@font-face {
+/* @font-face {
     font-family: 'Ostrovsky-Bold';
     src: url('../fonts/Ostrovsky-Bold_0.otf') format('opentype');
     font-weight: bold;
     font-style: normal;
     color: white;
-}
+    font-display: swap; 
+} */
 
-body {
-    font-family: 'Ostrovsky-Bold', sans-serif; }
+/* body {
+    font-family: 'Ostrovsky-Bold', sans-serif;
+ } */
 
     .header h2 {
-     font-size: 36px;
+     font-size: 56px;
+         margin: 30px;
+         font-weight: normal;
+         margin-bottom: 10px;
     }
 
 .text1_list .list {
@@ -23,3 +28,4 @@ body {
     color: white;
   
 }
+

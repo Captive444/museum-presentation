@@ -2,7 +2,8 @@ import React from 'react';
 import Header from './Header';
 import Animation from './Animation';
 import List from './List';
-import Footer from './footers/Footer1';
+// import Footer from './footers/Footer1';
+import Footer2 from './Footer2';
 import TextWithScroll from './text/TextWithScroll';
 import ImageWithCaption from './text/ImageWithCaption';
 import '../assets/styles/ImageStack.css';
@@ -16,7 +17,7 @@ import unit3 from '../assets/img/icons_1/elem2.png';
 import unit4 from '../assets/img/icons_1/elem5_left.png'; 
 import unit5 from '../assets/img/icons_1/elem5_right.png'; 
 import unit6 from '../assets/img/giff/viktorina.gif'; 
-import exampleImage from '../assets/img/giff/konik.gif';
+import exampleImage from '../assets/img/giff/baby.gif';
 import exampleImage2 from '../assets/img/giff/Licei.gif';
 
 const Quiz = () => {
@@ -31,27 +32,33 @@ const Quiz = () => {
     { href: "/Quiz_1", img: unit5, className: 'hand_rigth text1' },
   ];
 
-  const rightFooterLink = { href: "#", img: unit2, className: 'house text1' };
+  const rightFooterLink = { href: "/", img: unit2, className: 'house text1' };
   const centerFooterLink = { href: "/Games", img: unit1, text: "Центральная ссылка" };
 
   return (
     <div className="container">
-      <Header title="Викторины" /> 
+      <Header title="ВИКТОРИНЫ" /> 
       <main className="main">
+          <a href="/Quiz_1" className="image-wrapper-link">
         <ImageWithCaption
           src={exampleImage}
           caption={
             <a href="/Quiz_1" className="caption-link">«Детства милые виденья».</a>
           }
+  
         />
+        </a>
+   <a href="/Quiz_2_2" className="image-wrapper-link">
         <ImageWithCaption
           src={exampleImage2}
           caption={
-            <a href="/Quiz_4" className="caption-link">«вы помните, Когда возник Лицей…»</a>
+            <a href="/Quiz_2_2" className="caption-link" >«Вы помните, когда возник Лицей…»</a>
           }
         />
+        </a>
       </main>
-      <Footer leftLinks={leftFooterLinks} rightLink={rightFooterLink} centerLink={centerFooterLink} />
+      {/* <Footer leftLinks={leftFooterLinks} rightLink={rightFooterLink} centerLink={centerFooterLink} /> */}
+          <Footer2 />
     </div>
   );
 };

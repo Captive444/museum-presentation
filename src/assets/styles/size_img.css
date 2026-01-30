@@ -1,16 +1,17 @@
 
 .viktorina {
-    height: 750px;
+    height: 600px;
 }
 
 .hand_left {
 
-   height: 200px; 
+   height: 100px; 
 }
 
 .hand_rigth  {
     
-   height: 200px; 
+   height: 100px; 
+   margin-left: 90px;
 }
 
 .house {

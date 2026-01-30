@@ -1,22 +1,55 @@
-@font-face {
+/* @font-face {
     font-family: 'Ostrovsky-Bold';
     src: url('../fonts/Ostrovsky-Bold_0.otf') format('opentype');
+} */
+/* @font-face {
+    font-family: 'Anticva-Regular.otf';
+    src: url('../fonts/Anticva-Regular.otf') format('opentype');
+     font-weight: lighter;
+        font-stretch: condensed; */
+    
+   /* font-weight: 100; */
+/* } */
+
+/* body { */
+    /* font-family: 'Ostrovsky-Bold', sans-serif; */
+    /* font-family: 'Sansus_Webissimo-Italic', sans-serif; */
+    /* font-family: 'Anticva-Regular.otf', sans-serif;
+     font-stretch: condensed;
+    
+   font-weight: 100;
+   
+     font-size:100%;
+    margin: 0;
+    overflow-x: hidden;
+    background: #1b434e; */
+    /* background: linear-gradient(to bottom, #3D5A8F 0%, #C9D5ED 50%, #6A8BC2 100%); */
+/* /* background: radial-gradient(ellipse farthest-corner at center bottom, #3D5A8F, #3D5A8F, #3D5A8F);
+    min-height: 100vh; */
+     /* }  */
+
+* {
+    box-sizing: border-box;
+    color: white;
+}
+
+
+@font-face {
+    font-family: 'Oranienbaum-Regular';
+    src: url('../fonts/Oranienbaum-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
 }
 
 body {
-    font-family: 'Ostrovsky-Bold', sans-serif;
+    font-family: 'Oranienbaum-Regular', sans-serif;
+    font-size: 100%;
     margin: 0;
     overflow-x: hidden;
-    /* background: linear-gradient(to bottom, #3D5A8F 0%, #C9D5ED 50%, #6A8BC2 100%); */
-background: radial-gradient(ellipse farthest-corner at center bottom, #C9D5ED, #6A8BC2, #3D5A8F);
-
-
-
-
-
-    min-height: 100vh;
+    background: #1b434e;
 }
 
 * {
     box-sizing: border-box;
+    color: white;
 }

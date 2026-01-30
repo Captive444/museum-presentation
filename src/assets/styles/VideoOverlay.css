@@ -1,0 +1,156 @@
+/* src/assets/styles/VideoOverlay.css */
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000; /* Черный фон на всякий случай */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease-in-out;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  cursor: pointer; /* Показываем, что можно кликать */
+}
+
+/* Видео на весь экран без границ */
+.video-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Заполняет весь экран, обрезая если нужно */
+  min-width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  pointer-events: none; /* Отключаем клики по видео */
+}
+
+/* Прозрачный оверлей поверх видео */
+.video-overlay-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: transparent; /* Полностью прозрачный */
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: auto; /* Включаем клики */
+}
+
+.close-button {
+  align-self: flex-end;
+  margin: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  color: white;
+  font-size: 2.5rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  pointer-events: auto; /* Убедимся, что кнопка кликабельна */
+}
+
+.close-button:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(1.1);
+}
+
+.video-instruction {
+  margin-bottom: 30px;
+  text-align: center;
+  color: white;
+  font-size: 1.2rem;
+  opacity: 0.8;
+  animation: pulse 2s infinite;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px 20px;
+  border-radius: 20px;
+  pointer-events: none; /* Инструкция не блокирует клики */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+/* Гарантируем, что ничего не перекроет видео */
+.video-overlay * {
+  box-sizing: border-box;
+}
+
+/* Отключаем скроллинг при показе видео */
+body.video-open {
+  overflow: hidden;
+}
+
+/* Убираем любые отступы у body */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .close-button {
+    margin: 15px;
+    font-size: 2rem;
+    width: 40px;
+    height: 40px;
+  }
+  
+  .video-instruction {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+  }
+}
+
+/* Для очень широких экранов */
+@media (min-aspect-ratio: 16/9) {
+  .video-player {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Для очень высоких экранов */
+@media (max-aspect-ratio: 9/16) {
+  .video-player {
+    width: auto;
+    height: 100%;
+  }
+}

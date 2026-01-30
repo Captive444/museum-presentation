@@ -13,24 +13,29 @@
   justify-content: center;
   overflow: hidden;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); */
+  touch-action: pan-y; /* Разрешаем вертикальные касания */
 }
 
 .slide {
   display: flex;
   flex-direction: column;
-  align-items: center; /* Центрируем по горизонтали */
-  justify-content: center; /* Центрируем по вертикали */
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  height: 800px;
+  height: 600px;
 }
 
 .slide-image {
-  width: 50%;
-  height: auto;
-  object-fit: contain; /* Сохраняем пропорции изображения */
+  /* width: 50%;
+  height: auto; */
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   display: block;
-  margin: 0 auto; /* Дополнительное центрирование */
+  margin: 0 auto;
+  user-select: none; /* Запрещаем выделение изображения */
+  -webkit-user-drag: none; /* Запрещаем перетаскивание в WebKit */
 }
 
 .slide-caption {
@@ -39,8 +44,8 @@
   color: white;
   text-align: center;
   font-size: 16px;
-  width: 50%; /* Такая же ширина как у изображения */
-  margin: 0 auto; /* Центрируем подпись */
+  width: 50%;
+  margin: 0 auto;
 }
 
 .slider-arrow {
@@ -96,18 +101,89 @@
   background-color: #999;
 }
 
+/* Стили для нового layout */
+.content-wrapper {
+  display: flex;
+  gap: 40px;
+  width: 100%;
+  /* max-width: 1200px; */
+  margin: 0 auto;
+}
+
+.slider-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.text-section {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+  overflow-y: auto;
+    max-height: 38rem;
+}
+
+.text-content h2 {
+  /* color: #2c3e50; */
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.text-content h3 {
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+.text-content p {
+  line-height: 1.6;
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+  text-align: justify;
+  /* text-indent: 2rem; */
+}
+
+.details {
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.details h4 {
+  margin-bottom: 15px;
+}
+
+.details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.details li {
+  padding: 8px 0;
+}
+
 /* Адаптивность для мобильных устройств */
 @media (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .slider-section,
+  .text-section {
+    width: 100%;
+  }
+  
   .slide {
-    height: 500px; /* Уменьшаем высоту слайда на мобильных */
+    height: 500px;
   }
   
   .slide-image {
-    width: 80%; /* Увеличиваем ширину изображения на мобильных */
+    width: 80%;
+    height: 300px;
   }
   
   .slide-caption {
-    width: 80%; /* Соответствующая ширина для подписи */
+    width: 80%;
   }
   
   .slider-arrow {
