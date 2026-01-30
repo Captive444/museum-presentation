@@ -1,31 +1,60 @@
-# Dependencies
+# React
 node_modules/
-/.pnp
-.pnp.js
+/build-*
+!build/
 
-# Production builds
-build/
-dist/
-build-*/
-!build-8/  # кроме этой папки, если хотите ее сохранить
-
-# Testing
-coverage/
-
-# Misc
-.DS_Store
+# Production
+.env
 .env.local
 .env.development.local
-.env.test.local
 .env.production.local
-.env
+.env.test.local
 
+# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage
+*.lcov
 
 # IDE
 .vscode/
 .idea/
 *.swp
 *.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Media и временные файлы
+*.psd
+*.ai
+*.sketch
+*.bat
+*.tmp
+*.temp
+
+# Большие медиа файлы (рекомендуется хранить отдельно)
+/public/videos/
+/public/js/  # если это сгенерированные файлы
+
+# Файлы с кириллицей в названиях (проблемы с кодировкой)
+*.txt
+
+# Шрифты (они большие, можно не коммитить если используете CDN)
+src/assets/fonts/
